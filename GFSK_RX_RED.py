@@ -74,9 +74,11 @@ class GFSK_RX_RED(gr.top_block, Qt.QWidget):
         ##################################################
 
         self.zeromq_pub_sink_0_0_1 = zeromq.pub_sink(gr.sizeof_char, 1, 'tcp://127.0.0.1:6667', 100, False, (-1), '', True, True)
+        self.zeromq_pub_sink_0_0_0 = zeromq.pub_sink(gr.sizeof_char, 1, 'tcp://127.0.0.1:6668', 100, False, (-1), '', True, True)
         self.zeromq_pub_sink_0_0 = zeromq.pub_sink(gr.sizeof_char, 1, 'tcp://127.0.0.1:6666', 100, False, (-1), '', True, True)
         self.zeromq_pub_sink_0 = zeromq.pub_sink(gr.sizeof_char, 1, 'tcp://127.0.0.1:5555', 100, False, (-1), '', True, True)
         self.robomaster_gfsk_receiver_noise_0_1 = robomaster.gfsk_receiver_noise(900, 47, 27)
+        self.robomaster_gfsk_receiver_noise_0_0 = robomaster.gfsk_receiver_noise(600, 47, 27)
         self.robomaster_gfsk_receiver_noise_0 = robomaster.gfsk_receiver_noise(900, 47, 27)
         self.robomaster_gfsk_receiver_0 = robomaster.gfsk_receiver(1100, 47, 27)
         self.qtgui_time_sink_x_0_1_1 = qtgui.time_sink_f(
@@ -136,6 +138,15 @@ class GFSK_RX_RED(gr.top_block, Qt.QWidget):
                 40000,
                 window.WIN_BLACKMAN,
                 6.76))
+        self.low_pass_filter_0_1_0 = filter.fir_filter_fff(
+            1,
+            firdes.low_pass(
+                1,
+                samp_rate,
+                410000,
+                40000,
+                window.WIN_BLACKMAN,
+                6.76))
         self.low_pass_filter_0_1 = filter.fir_filter_fff(
             1,
             firdes.low_pass(
@@ -170,8 +181,10 @@ class GFSK_RX_RED(gr.top_block, Qt.QWidget):
         self.iio_fmcomms2_source_0.set_filter_params('Auto', '', 0, 0)
         self.freq_xlating_fir_filter_xxx_0_0_0_2 = filter.freq_xlating_fir_filter_ccc(2, firdes.low_pass(1.0,samp_rate*2,270000,40000), 600000, (samp_rate*2))
         self.freq_xlating_fir_filter_xxx_0_0_0_1 = filter.freq_xlating_fir_filter_ccc(2, firdes.low_pass(1.0,samp_rate*2,420000,40000), (-100000), (samp_rate*2))
+        self.freq_xlating_fir_filter_xxx_0_0_0_0 = filter.freq_xlating_fir_filter_ccc(2, firdes.low_pass(1.0,samp_rate*2,480000,40000), 200000, (samp_rate*2))
         self.freq_xlating_fir_filter_xxx_0_0_0 = filter.freq_xlating_fir_filter_ccc(2, firdes.low_pass(1.0,samp_rate*2,480000,40000), (-400000), (samp_rate*2))
         self.analog_quadrature_demod_cf_0_0_1 = analog.quadrature_demod_cf(1.5)
+        self.analog_quadrature_demod_cf_0_0_0 = analog.quadrature_demod_cf(1.5)
         self.analog_quadrature_demod_cf_0_0 = analog.quadrature_demod_cf(1.5)
         self.analog_quadrature_demod_cf_0 = analog.quadrature_demod_cf(1.5)
 
@@ -181,19 +194,24 @@ class GFSK_RX_RED(gr.top_block, Qt.QWidget):
         ##################################################
         self.connect((self.analog_quadrature_demod_cf_0, 0), (self.low_pass_filter_0, 0))
         self.connect((self.analog_quadrature_demod_cf_0_0, 0), (self.low_pass_filter_0_1, 0))
+        self.connect((self.analog_quadrature_demod_cf_0_0_0, 0), (self.low_pass_filter_0_1_0, 0))
         self.connect((self.analog_quadrature_demod_cf_0_0_1, 0), (self.low_pass_filter_0_1_1, 0))
         self.connect((self.freq_xlating_fir_filter_xxx_0_0_0, 0), (self.analog_quadrature_demod_cf_0_0, 0))
+        self.connect((self.freq_xlating_fir_filter_xxx_0_0_0_0, 0), (self.analog_quadrature_demod_cf_0_0_0, 0))
         self.connect((self.freq_xlating_fir_filter_xxx_0_0_0_1, 0), (self.analog_quadrature_demod_cf_0_0_1, 0))
         self.connect((self.freq_xlating_fir_filter_xxx_0_0_0_2, 0), (self.analog_quadrature_demod_cf_0, 0))
         self.connect((self.iio_fmcomms2_source_0, 0), (self.freq_xlating_fir_filter_xxx_0_0_0, 0))
+        self.connect((self.iio_fmcomms2_source_0, 0), (self.freq_xlating_fir_filter_xxx_0_0_0_0, 0))
         self.connect((self.iio_fmcomms2_source_0, 0), (self.freq_xlating_fir_filter_xxx_0_0_0_1, 0))
         self.connect((self.iio_fmcomms2_source_0, 0), (self.freq_xlating_fir_filter_xxx_0_0_0_2, 0))
         self.connect((self.low_pass_filter_0, 0), (self.qtgui_time_sink_x_0_1_1, 0))
         self.connect((self.low_pass_filter_0, 0), (self.robomaster_gfsk_receiver_0, 0))
         self.connect((self.low_pass_filter_0_1, 0), (self.robomaster_gfsk_receiver_noise_0, 0))
+        self.connect((self.low_pass_filter_0_1_0, 0), (self.robomaster_gfsk_receiver_noise_0_0, 0))
         self.connect((self.low_pass_filter_0_1_1, 0), (self.robomaster_gfsk_receiver_noise_0_1, 0))
         self.connect((self.robomaster_gfsk_receiver_0, 0), (self.zeromq_pub_sink_0, 0))
         self.connect((self.robomaster_gfsk_receiver_noise_0, 0), (self.zeromq_pub_sink_0_0, 0))
+        self.connect((self.robomaster_gfsk_receiver_noise_0_0, 0), (self.zeromq_pub_sink_0_0_0, 0))
         self.connect((self.robomaster_gfsk_receiver_noise_0_1, 0), (self.zeromq_pub_sink_0_0_1, 0))
 
 
@@ -219,11 +237,13 @@ class GFSK_RX_RED(gr.top_block, Qt.QWidget):
         self.samp_rate = samp_rate
         self.set_symb_rate(self.samp_rate/self.sps)
         self.freq_xlating_fir_filter_xxx_0_0_0.set_taps(firdes.low_pass(1.0,self.samp_rate*2,480000,40000))
+        self.freq_xlating_fir_filter_xxx_0_0_0_0.set_taps(firdes.low_pass(1.0,self.samp_rate*2,480000,40000))
         self.freq_xlating_fir_filter_xxx_0_0_0_1.set_taps(firdes.low_pass(1.0,self.samp_rate*2,420000,40000))
         self.freq_xlating_fir_filter_xxx_0_0_0_2.set_taps(firdes.low_pass(1.0,self.samp_rate*2,270000,40000))
         self.iio_fmcomms2_source_0.set_samplerate((self.samp_rate*2))
         self.low_pass_filter_0.set_taps(firdes.low_pass(1, self.samp_rate, 250000, 50000, window.WIN_BLACKMAN, 6.76))
         self.low_pass_filter_0_1.set_taps(firdes.low_pass(1, self.samp_rate, 480000, 40000, window.WIN_BLACKMAN, 6.76))
+        self.low_pass_filter_0_1_0.set_taps(firdes.low_pass(1, self.samp_rate, 410000, 40000, window.WIN_BLACKMAN, 6.76))
         self.low_pass_filter_0_1_1.set_taps(firdes.low_pass(1, self.samp_rate, 410000, 40000, window.WIN_BLACKMAN, 6.76))
 
     def get_symb_rate(self):

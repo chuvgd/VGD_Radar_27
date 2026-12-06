@@ -154,6 +154,8 @@ Payload 解码过程中，接收器使用较小的学习率 `alpha=0.05` 跟踪�
 ├── GFSK2_RX_BLUE.grc / .py      # 蓝方接收流图及生成程序
 ├── GFSK2_RX_TEST.grc / .py      # 接收算法测试流图
 ├── red.sh / blue.sh             # GNU Radio 与 ROS 2 启动脚本
+├── tx_app.py                    # 2-GFSK 发射端（info / jam / dual）
+├── tx.sh                        # 发射端启动脚本（自动寻找 pyadi 环境）
 ├── test.py                      # ZeroMQ 主数据端口调试工具
 ├── docs/                        # 项目架构和信号处理流程图
 ├── LICENSE                      # 项目许可证
@@ -177,13 +179,15 @@ Payload 解码过程中，接收器使用较小的学习率 `alpha=0.05` 跟踪�
 | `gfsk_receiver_noise` | 干扰数据访问码搜索和 GFSK 帧解码 |
 | `radio_recive` | ZeroMQ 数据重组、CRC 校验、协议解析和 ROS 2 发布 |
 | `radio_interface` | 比赛数据的 ROS 2 自定义消息 |
+| `tx_app.py` | 合并进本仓库的 2-GFSK 发射端，支持 info / jam / dual |
 
 ## 依赖
 
 - GNU Radio 及其开发文件，包含 IIO、ZeroMQ 和 Qt GUI 支持；
 - ROS 2、colcon、ament 和 rosidl；
 - CMake、C++17 编译器、Python 3、NumPy、pybind11；
-- libiio、ZeroMQ / cppzmq；`test.py` 另外需要 PyZMQ。
+- libiio、ZeroMQ / cppzmq；`test.py` 另外需要 PyZMQ；
+- 发射端 `tx_app.py` 额外需要 `pyadi-iio`（通常装在可访问发射 SDR 的 Python/conda 环境中）。
 
 ## 编译
 
@@ -226,6 +230,47 @@ zsh blue.sh   # 蓝方
 
 启动脚本默认检查当前用户的 `~/miniconda3`，存在时激活 `sdr` 环境；可通过 `CONDA_ROOT`、`CONDA_ENV_NAME`、`PYTHON_BIN` 覆盖。也可以分别在 GNU Radio 和 ROS 2 环境的终端中运行 `python3 GFSK_RX_RED.py`（蓝方为 `GFSK2_RX_BLUE.py`）和 `ros2 run radio_recive radio_recive_node`。
 
+## 发射端（联调/模拟）
+
+`tx_app.py` 是从 JYSDR 的 `tx_app.py` / `jam_tx_app.py` / `dual_tx_app.py` 合并进来的自包含发射程序，直接放在本仓库根目录即可运行。它支持三种模式：
+
+| 模式 | 内容 | 默认采样率 | 状态 |
+| --- | --- | --- | --- |
+| `info` | 0x0A01~0x0A05 信息波 | 1 MSPS | 已验证 |
+| `jam` | 0x0A06 干扰密钥 | 1 MSPS | 已验证 |
+| `dual` | info + jam 双载波 | 2 MSPS | experimental，等新版发射板验证 |
+
+常用命令：
+
+```bash
+# 信息波（默认 red，发射 SDR 默认 192.168.3.1）
+python3 tx_app.py --mode info --team red
+
+# 干扰波
+python3 tx_app.py --mode jam --team red --jam-level 1
+
+# 双载波（当前板子 2 MSPS 链路未验证，先只做联调）
+python3 tx_app.py --mode dual --team red --jam-level 1
+
+# 不打开 SDR，只生成一块波形并检查耗时
+python3 tx_app.py --mode info --dry-run
+```
+
+也可以使用启动脚本；它会优先使用当前 `python3`，如果缺少 `pyadi-iio`，自动尝试 `~/miniconda3/envs/radar`、`~/miniconda3/envs/sdr`：
+
+```bash
+./tx.sh --mode info --team red
+./tx.sh --mode jam  --team red --jam-level 1
+```
+
+关键说明：
+
+- `--tx-ip` 是**发射** SDR 地址，不要填接收端的 `192.168.2.1`；默认 `192.168.3.1`。
+- `--tx-gain-db` 默认 `-10`，0 dB 最大，负值衰减；代码使用 `tx_hardwaregain_chan0`，不是无效的 `tx_hardwaregain`。
+- 高斯成型滤波使用 NumPy FFT 卷积，单包从约 10 ms 降到约 0.4 ms；`--dry-run` 会打印“生成时间 / 播放时间”，比值应远小于 1。
+- `info` / `jam` 单载波 1 MSPS 是现场验证过的配置；`dual` 需要 2 MSPS，目前只保证波形生成实时，射频链路等新版板子到位后再验证。
+- 红蓝双方一次只启动一套；接收端 `red.sh` / `blue.sh` 与发射端可以同时运行，但建议先单发 `info`、再单发 `jam`，最后再试 `dual`。
+
 ## 进程间通信接口
 
 ### ZeroMQ
@@ -235,9 +280,19 @@ zsh blue.sh   # 蓝方
 | `5555` | 主数据帧 |
 | `6666` | 干扰信道 1 |
 | `6667` | 干扰信道 2 |
-| `6668` | 可选干扰信道 3 |
+| `6668` | 干扰信道 3（3 级） |
 
 各端口使用本机 TCP PUB/SUB。每个信道拥有独立缓存，上层解析器可以处理跨多条 ZeroMQ 消息到达的数据包。
+
+干扰信道与等级对应关系（红/蓝流图均已启用）：
+
+| 端口 | 红方 | 蓝方 | 等级 |
+| --- | --- | --- | --- |
+| `6666` | 432.2 MHz | 434.92 MHz | 1 级 |
+| `6667` | 432.5 MHz | 434.62 MHz | 2 级 |
+| `6668` | 432.8 MHz | 434.32 MHz | 3 级 |
+
+3 级通道使用较低的相关门限 `600`（1/2 级仍为 `900`）。实测红蓝双方 1/2/3 级均可接收；2 级载频距离接收 LO 只有 100 kHz，对天线位置、DC/LO 更敏感，现场如果 2 级收不到，优先检查天线位置和接收 LO/DC，不要先改发射端。
 
 ### ROS 2
 
