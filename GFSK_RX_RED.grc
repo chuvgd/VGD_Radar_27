@@ -140,7 +140,7 @@ blocks:
     bus_structure: null
     coordinate: [728, 1384.0]
     rotation: 0
-    state: disabled
+    state: enabled
 - name: analog_quadrature_demod_cf_0_0_1
   id: analog_quadrature_demod_cf
   parameters:
@@ -535,13 +535,13 @@ blocks:
   parameters:
     affinity: ''
     alias: ''
-    center_freq: '400000'
+    center_freq: '200000'
     comment: ''
-    decim: '4'
+    decim: '2'
     maxoutbuf: '0'
     minoutbuf: '0'
-    samp_rate: samp_rate*4
-    taps: firdes.low_pass(1.0,samp_rate*4,125000,40000)
+    samp_rate: samp_rate*2
+    taps: firdes.low_pass(1.0,samp_rate*2,480000,40000)
     type: ccc
   states:
     bus_sink: false
@@ -549,7 +549,7 @@ blocks:
     bus_structure: null
     coordinate: [440, 1344.0]
     rotation: 0
-    state: disabled
+    state: enabled
 - name: freq_xlating_fir_filter_xxx_0_0_0_1
   id: freq_xlating_fir_filter_xxx
   parameters:
@@ -681,7 +681,7 @@ blocks:
     alias: ''
     beta: '6.76'
     comment: ''
-    cutoff_freq: '123000'
+    cutoff_freq: '410000'
     decim: '1'
     gain: '1'
     interp: '1'
@@ -697,7 +697,7 @@ blocks:
     bus_structure: null
     coordinate: [960, 1360.0]
     rotation: 0
-    state: disabled
+    state: enabled
 - name: low_pass_filter_0_1_1
   id: low_pass_filter
   parameters:
@@ -1252,15 +1252,15 @@ blocks:
     maxoutbuf: '0'
     minoutbuf: '0'
     packet_bytes: '27'
-    sps: '52'
-    threshold: '1000'
+    sps: '47'
+    threshold: '600'
   states:
     bus_sink: false
     bus_source: false
     bus_structure: null
     coordinate: [1472, 1384.0]
     rotation: 0
-    state: disabled
+    state: enabled
 - name: robomaster_gfsk_receiver_noise_0_1
   id: robomaster_gfsk_receiver_noise
   parameters:
@@ -1344,7 +1344,7 @@ blocks:
     bus_structure: null
     coordinate: [1816, 1384.0]
     rotation: 0
-    state: disabled
+    state: enabled
 - name: zeromq_pub_sink_0_0_1
   id: zeromq_pub_sink
   parameters:
@@ -1397,6 +1397,7 @@ connections:
 - [iio_fmcomms2_source_0, '0', freq_xlating_fir_filter_xxx_0_0_0, '0']
 - [iio_fmcomms2_source_0, '0', freq_xlating_fir_filter_xxx_0_0_0_1, '0']
 - [iio_fmcomms2_source_0, '0', freq_xlating_fir_filter_xxx_0_0_0_2, '0']
+- [iio_fmcomms2_source_0, '0', freq_xlating_fir_filter_xxx_0_0_0_0, '0']
 - [low_pass_filter_0, '0', epy_block_0, '0']
 - [low_pass_filter_0, '0', epy_block_1, '0']
 - [low_pass_filter_0, '0', qtgui_time_sink_x_0_1_1, '0']
