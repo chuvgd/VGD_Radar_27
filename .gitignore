@@ -20,3 +20,6 @@ rosbag/
 install/
 log/
 .trae/
+armor_yolo.engine/
+classify.engine/
+yolo.engine/
