@@ -107,18 +107,18 @@ Detect::Detect(const rclcpp::NodeOptions& node_options)
     fs["classify_path"] >> classify_path;
     fs.release();
     // 读取lock_config.yaml文件，获取压缩和绘制检测结果的参数，调试用
-    // cv::FileStorage lock_fs("./config/lock_config.yaml", cv::FileStorage::READ);
-    // if (!lock_fs.isOpened())
-    // {
-    //     RCLCPP_WARN(this->get_logger(), "Cannot open lock_config.yaml, image compression disabled.");
-    // }
-    // else
-    // {
-    //     lock_fs["compress_detect_image"] >> compress_detect_image_;
-    //     lock_fs["draw_detect_image"] >> draw_detect_image_;
-    //     lock_fs.release();
-    // }
-    // RCLCPP_INFO(this->get_logger(), "compress_detect_image: %d, draw_detect_image: %d", compress_detect_image_, draw_detect_image_);
+    cv::FileStorage lock_fs("./config/lock_config.yaml", cv::FileStorage::READ);
+    if (!lock_fs.isOpened())
+    {
+        RCLCPP_WARN(this->get_logger(), "Cannot open lock_config.yaml, image compression disabled.");
+    }
+    else
+    {
+        lock_fs["compress_detect_image"] >> compress_detect_image_;
+        lock_fs["draw_detect_image"] >> draw_detect_image_;
+        lock_fs.release();
+    }
+    RCLCPP_INFO(this->get_logger(), "compress_detect_image: %d, draw_detect_image: %d", compress_detect_image_, draw_detect_image_);
 
     std::ifstream file1(yolo_path.c_str());
     if (!file1.good())

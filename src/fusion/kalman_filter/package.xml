@@ -20,6 +20,7 @@
   <depend>vision_interface</depend>
   <depend>radio_interface</depend>
   <depend>rclcpp_components</depend>
+  <depend>Ceres</depend>
 
   <test_depend>ament_lint_auto</test_depend>
   <test_depend>ament_lint_common</test_depend>

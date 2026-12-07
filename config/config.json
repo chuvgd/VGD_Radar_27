@@ -2,14 +2,14 @@
     "cameras": [
         {
             "id": "camera1",
-            "guid": "2BDFA2452651",
+            "guid": "2BDFA8565947",
             "params": {
                 "ExposureAuto": "Off",
                 "GainAuto": "Off",
                 "PixelFormat": "BayerRG8",
-                "Width": 4096,
-                "Height": 3000,
-                "ExposureTime": 5500.0,
+                "Width": 3072,
+                "Height": 2048,
+                "ExposureTime": 10000,
                 "GammaEnable": true,
                 "Gamma": 0.8,
                 "Gain": 10.0,

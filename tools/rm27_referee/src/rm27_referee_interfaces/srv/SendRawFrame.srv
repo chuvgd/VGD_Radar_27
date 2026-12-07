@@ -1,0 +1,14 @@
+# 发送一帧裁判系统数据（测试/调试入口）
+# 服务端会自动组帧（补 SOF / 长度 / CRC8 / CRC16），并按协议限长、限频校验
+
+uint16 cmd_id                   # 命令码
+uint16 sender_id                # 发送者 ID（数据段内自带 ID 的命令如 0x0301/0x0308 需要填写）
+uint16 receiver_id              # 接收者 ID（同上）
+uint8[118] data                 # data 段原始字节
+uint8 data_len                  # data 段有效长度，最大 118
+float32 rate_hz                 # 周期发送频率，periodic = false 时忽略
+bool periodic                   # true = 按 rate_hz 周期发送；false = 只发一次
+bool cancel                     # true = 取消该 cmd_id 的周期发送
+---
+bool accepted                   # 是否接受本次请求
+string message                  # 结果说明（拒绝原因或统计信息）

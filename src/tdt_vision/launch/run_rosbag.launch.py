@@ -25,11 +25,9 @@ def generate_launch_description():
             parameters=[
                 {
                     'rosbag_file': 
-                    '/home/liu/ros2bag/bag_0809_1549_01'
-                    # '/home/tdt/T-DT_Radar/ros2bags/radar_record0528_1049_43/bag_0528_1050_59'
-                    # '/home/robot/ros2bag/rosbag_0801_2002/bag_0801_2005_23'
-                    # '/home/robot/T-DT_Radar/ros2bags/rosbag_0803_1742/merged_bag'
-                    # '/home/robot/T-DT_Radar/ros2bags/radar_record0516_1655_28/bag_0516_1657_29'
+                    '/home/wys/LIDAR_PROJECT/VGD_Radar_27/rosbag/适应性训练第一把/merged_bag_0.db3'
+                    # '/home/wys/LIDAR_PROJECT/VGD_Radar_27/rosbag/适应性训练第一把_mcap/适应性训练第一把_mcap_0.mcap.zstd'
+                    # '/home/wys/LIDAR_PROJECT/VGD_Radar_27/rosbag/nav_validation_2026-11-08_18-33-46/nav_validation_2026-11-08_18-33-46_0.db3'
                 }
             ],
             extra_arguments=[{"use_intra_process_comms": True}],

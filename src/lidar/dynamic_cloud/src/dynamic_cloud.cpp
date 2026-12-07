@@ -34,10 +34,10 @@ void DynamicCloud::GetDynamicCloud(pcl::PointCloud<pcl::PointXYZ> &input_cloud,p
     int K=1;
     std::vector<std::thread> threads;//创建线程容器
     std::vector<pcl::PointCloud<pcl::PointXYZ>> clouds(thread_num);//创建点云容器
-    auto start=std::chrono::system_clovoid callback(...);   // 主回调：每收到一帧点云执行整条管线
-void GetDynamicCloud(input, output, threshold, thread_num);
-//                      输入点云   输出点云  距离阈值   线程数（cpp 里传 12）
-ck::now();
+//     auto start=std::chrono::system_clovoid callback(...);   // 主回调：每收到一帧点云执行整条管线
+// void GetDynamicCloud(input, output, threshold, thread_num);
+// //                      输入点云   输出点云  距离阈值   线程数（cpp 里传 12）
+    auto start=std::chrono::system_clock::now();
     int cloud_size=input_cloud.points.size();
     int step=cloud_size/thread_num;//计算每个线程处理的点云数量
     for(int i=0;i<thread_num;i++){

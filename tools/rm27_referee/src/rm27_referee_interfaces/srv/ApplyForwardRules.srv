@@ -1,0 +1,6 @@
+# 应用转发规则（JSON 文本）
+
+string rules_json              # 转发规则 JSON
+---
+bool accepted                  # 是否接受本次规则
+string message                 # 结果说明（拒绝原因或统计信息）

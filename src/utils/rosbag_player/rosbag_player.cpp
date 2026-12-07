@@ -139,10 +139,8 @@ private:
                 publish_serialized_message<radio_interface::msg::Password>(
                     bag_message, key_usart_sender_publisher_);
             }
-            else if (bag_message->topic_name == "/radio_buff")
-            {
-                publish_radio_buff_message(bag_message);
-            }
+
+        }
             else if (bag_message->topic_name == "/radio_fire")
             {
                 publish_serialized_message<radio_interface::msg::Fire>(

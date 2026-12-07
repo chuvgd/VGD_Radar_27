@@ -1,0 +1,40 @@
+# RM27 多机通信工具 —— 转发规则
+# 每条链路一个节点实例，只读取 links.<link>.rules。
+# cmd_id / sub_id 支持十进制整数或 "0x0305" 字符串。
+#
+# 支持的 source 与目标命令：
+#   /Radar2Sentry                  -> 0x0305
+#   /robot_position                -> 0x0A01
+#   /radio_hp                      -> 0x0A02
+#   /radio_fire                    -> 0x0A03
+#   /radio_buff                    -> 0x0A05 或 0x0301(+0x02A0)
+#   /radio_state                   -> 0x0A04（旧字段近似还原，lossy）
+#   /EnemyBuffStatus               -> 0x0A05 或 0x0301(+0x02A0)
+#   /referee/opponent_position     -> 0x0A01
+#   /referee/opponent_hp           -> 0x0A02
+#   /referee/opponent_ammo         -> 0x0A03
+#   /referee/opponent_macro_status -> 0x0A04
+#   /referee/opponent_wave_key     -> 0x0A06
+#   /referee/radar_decision        -> 0x0301(+0x0121，接收者为服务器 0x8080)
+#   /referee/radar_info            -> 0x020E（服务器->雷达，需在雷达侧的接收链路注入）
+#
+# receiver_slot：0 重装、1 3 号步兵、2 4 号步兵、3 哨兵；-1 表示不需要（0x0305 等）。
+# 0x0121 会强制发往服务器 0x8080，忽略 receiver_slot。
+#
+# 旧话题 /robot_position、/radio_hp、/radio_buff、/radio_fire、/Radar2Sentry 使用
+# 2026 五/六槽布局，工程与空中槽位填 0；模拟器与节点共用 kLegacySlotIndex6/5。
+# 0x0A04 优先使用 /referee/opponent_macro_status（原始位域直传），/radio_state 为有损近似。
+
+links:
+  radar_serial:
+    rules:
+      - {name: radar_map, source: /Radar2Sentry, cmd_id: 0x0305, enabled: true, rate_hz: 5.0}
+      - {name: enemy_buff, source: /EnemyBuffStatus, cmd_id: 0x0301, sub_id: 0x02A0, receiver_slot: 3, enabled: true, rate_hz: 10.0}
+      # 默认关闭：0x0121 会真实触发双倍易伤/装甲加固请求，仅在明确需要时启用
+      - {name: radar_decision, source: /referee/radar_decision, cmd_id: 0x0301, sub_id: 0x0121, receiver_slot: -1, enabled: false, rate_hz: 1.0}
+      # 0x0A04 精确路径示例（默认关闭，按需启用）；不要用 /radio_state 做精确验证
+      - {name: macro_status, source: /referee/opponent_macro_status, cmd_id: 0x0A04, enabled: false, rate_hz: 10.0}
+  sentry_serial:
+    rules:
+      # 台架注入：0x020E 是服务器->雷达，两段虚拟串口互联时由哨兵侧写入、雷达侧接收
+      - {name: server_radar_info, source: /referee/radar_info, cmd_id: 0x020E, enabled: false, rate_hz: 1.0}

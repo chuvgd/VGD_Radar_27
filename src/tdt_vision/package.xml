@@ -14,7 +14,7 @@
   <depend>rclcpp</depend>
   <depend>OpenCV</depend>
   <depend>geometry_msgs</depend>
-  <depend>perception_interface</depend>
+  <!-- <depend>perception_interface</depend> -->
   <depend>std_srvs</depend>
   <depend>std_msgs</depend>
   <depend>cv_bridge</depend>
@@ -36,13 +36,14 @@
   <depend>tf2_ros</depend>
   <depend>gimbal_interface</depend>
   <depend>ceres-solver</depend>
+  <depend>vision_interface</depend>
 
   <exec_depend>ament_index_python</exec_depend>
   <exec_depend>launch</exec_depend>
   <exec_depend>launch_ros</exec_depend>
   <exec_depend>foxglove_bridge</exec_depend>
   <exec_depend>nav2_map_server</exec_depend>
-  <exec_depend>tdt_lock</exec_depend>
+  <!-- <exec_depend>tdt_lock</exec_depend> -->
 
 
   <!-- <depend>builtin_interfaces</depend> -->

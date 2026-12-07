@@ -1,0 +1,38 @@
+# RM27 雷达端无敌/虚弱测试场景
+# 对方四槽 main_state 依次为 2/2/3/2：2 无敌不虚弱，3 无敌且虚弱。
+name: radar_invincible
+description: "雷达端无敌与虚弱测试：对方 3 号槽无敌且虚弱，其余无敌"
+self_color: 2
+match:
+  match_time: 300
+  large_energy_status: 0
+publish:
+  robot_position: 10.0
+  radio_hp: 10.0
+  radio_fire: 10.0
+  radio_buff: 10.0
+  radio_state: 10.0
+  match_info: 1.0
+  radar2sentry: 5.0
+  precise_27: 10.0
+  wave_key: 1.0
+ally:
+  - {slot: 0, hp: 400, max_hp: 400, path: [[2,2],[5,2],[5,5],[2,5]], speed_mps: 0.8,
+     buff: {health_regen_percent: 0, cooling_boost: 0, defense_boost_percent: 0, defense_debuff_percent: 0, attack_boost_percent: 0}}
+  - {slot: 1, hp: 350, max_hp: 350, path: [[3,3],[6,3],[6,6],[3,6]], speed_mps: 0.9,
+     buff: {health_regen_percent: 0, cooling_boost: 0, defense_boost_percent: 0, defense_debuff_percent: 0, attack_boost_percent: 0}}
+  - {slot: 2, hp: 350, max_hp: 350, path: [[4,4],[7,4],[7,7],[4,7]], speed_mps: 0.85,
+     buff: {health_regen_percent: 0, cooling_boost: 0, defense_boost_percent: 0, defense_debuff_percent: 0, attack_boost_percent: 0}}
+  - {slot: 3, hp: 400, max_hp: 400, path: [[5,5],[8,5],[8,8],[5,8]], speed_mps: 0.7,
+     buff: {health_regen_percent: 0, cooling_boost: 0, defense_boost_percent: 0, defense_debuff_percent: 0, attack_boost_percent: 0}}
+opponent:
+  - {slot: 0, hp: 400, ammo: 100, main_state: 2, path: [[24,12],[21,12],[21,9],[24,9]], speed_mps: 1.0,
+     buff: {health_regen_percent: 10, cooling_boost: 20, defense_boost_percent: 30, defense_debuff_percent: 0, attack_boost_percent: 15}}
+  - {slot: 1, hp: 350, ammo: 120, main_state: 2, path: [[23,11],[20,11],[20,8],[23,8]], speed_mps: 1.1,
+     buff: {health_regen_percent: 10, cooling_boost: 20, defense_boost_percent: 30, defense_debuff_percent: 0, attack_boost_percent: 15}}
+  - {slot: 2, hp: 350, ammo: 120, main_state: 3, path: [[22,10],[19,10],[19,7],[22,7]], speed_mps: 1.05,
+     buff: {health_regen_percent: 10, cooling_boost: 20, defense_boost_percent: 30, defense_debuff_percent: 30, attack_boost_percent: 15}}
+  - {slot: 3, hp: 400, ammo: 80, main_state: 2, sentry_posture: 2, path: [[21,9],[18,9],[18,6],[21,6]], speed_mps: 0.9,
+     buff: {health_regen_percent: 10, cooling_boost: 20, defense_boost_percent: 30, defense_debuff_percent: 0, attack_boost_percent: 15}}
+macro: {remaining_coin: 300, total_coin: 1200, buff_status: 1, crossing_status: 0}
+wave_key: "A1B2C3"

@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>rm27_referee_sim</name>
+  <version>0.1.0</version>
+  <description>RM27 雷达端数据模拟器：按 YAML 场景发布真实雷达同名话题与 27 赛季精确话题</description>
+  <maintainer email="dev@example.com">wys</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>rclcpp</depend>
+  <depend>ament_index_cpp</depend>
+  <depend>yaml-cpp</depend>
+  <depend>std_msgs</depend>
+  <depend>rm27_protocol</depend>
+  <depend>rm27_referee_interfaces</depend>
+  <depend>radio_interface</depend>
+  <depend>vision_interface</depend>
+
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

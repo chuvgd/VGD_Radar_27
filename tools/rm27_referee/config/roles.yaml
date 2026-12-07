@@ -1,0 +1,15 @@
+# RM27 裁判系统协议工具箱 —— 己方身份配置
+# 本期先手动指定队色；后续接主代码红蓝判断结果时，把 team_color_source 改为 topic，
+# 由节点订阅主代码的队色话题后调用 ApplyTeamColor()。
+
+# red = 红方，blue = 蓝方
+team_color: red
+
+# manual = 使用本文件的 team_color；topic = 由外部话题决定
+team_color_source: manual
+
+# 以下 ID 不填时按 team_color 自动推导：
+#   红方：雷达 9，哨兵 7，机器人 1/3/4/7，选手端 0x0101/0x0103/0x0104/0x0107
+#   蓝方：雷达 109，哨兵 107，机器人 101/103/104/107，选手端 0x0165/0x0167/0x0168/0x016B
+
+server_id: 0x8080   # 裁判系统服务器 ID（哨兵/雷达自主决策指令）

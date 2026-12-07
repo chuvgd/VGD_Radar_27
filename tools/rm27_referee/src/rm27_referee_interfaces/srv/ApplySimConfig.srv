@@ -1,0 +1,6 @@
+# 应用仿真配置（JSON 文本）
+
+string config_json             # 仿真配置 JSON
+---
+bool accepted                  # 是否接受本次配置
+string message                 # 结果说明（拒绝原因或统计信息）

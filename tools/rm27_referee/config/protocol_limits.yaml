@@ -1,0 +1,199 @@
+# RM27 裁判系统协议工具箱 —— 单条命令的收发约束
+# 数据来源：2027 通信协议表 1-5
+#   allowed_links  该命令允许使用的物理链路（对应 links.yaml 的键）
+#   default_link   UI/调用方未选择链路时使用的链路
+#   max_data_bytes data 段最大值，串口单帧 127 字节 => data 最多 118
+#   max_rate_hz    协议规定频率上限，0 表示事件触发（不做周期限频）
+
+limits:
+  - cmd_id: "0x0001"
+    allowed_links: [radar_serial, sentry_serial]
+    default_link: radar_serial
+    max_data_bytes: 11
+    max_rate_hz: 1.0
+
+  - cmd_id: "0x0002"
+    allowed_links: [radar_serial, sentry_serial]
+    default_link: radar_serial
+    max_data_bytes: 1
+    max_rate_hz: 0.0
+
+  - cmd_id: "0x0003"
+    allowed_links: [radar_serial, sentry_serial]
+    default_link: radar_serial
+    max_data_bytes: 24
+    max_rate_hz: 3.0
+
+  - cmd_id: "0x0101"
+    allowed_links: [radar_serial, sentry_serial]
+    default_link: radar_serial
+    max_data_bytes: 8
+    max_rate_hz: 1.0
+
+  - cmd_id: "0x0104"
+    allowed_links: [radar_serial, sentry_serial]
+    default_link: radar_serial
+    max_data_bytes: 3
+    max_rate_hz: 1.0
+
+  - cmd_id: "0x0105"
+    allowed_links: [radar_serial, sentry_serial]
+    default_link: radar_serial
+    max_data_bytes: 3
+    max_rate_hz: 1.0
+
+  - cmd_id: "0x0201"
+    allowed_links: [radar_serial, sentry_serial]
+    default_link: radar_serial
+    max_data_bytes: 17
+    max_rate_hz: 10.0
+
+  - cmd_id: "0x0202"
+    allowed_links: [radar_serial, sentry_serial]
+    default_link: radar_serial
+    max_data_bytes: 14
+    max_rate_hz: 10.0
+
+  - cmd_id: "0x0203"
+    allowed_links: [radar_serial, sentry_serial]
+    default_link: radar_serial
+    max_data_bytes: 12
+    max_rate_hz: 1.0
+
+  - cmd_id: "0x0204"
+    allowed_links: [radar_serial, sentry_serial]
+    default_link: radar_serial
+    max_data_bytes: 7
+    max_rate_hz: 3.0
+
+  - cmd_id: "0x0206"
+    allowed_links: [radar_serial, sentry_serial]
+    default_link: radar_serial
+    max_data_bytes: 7
+    max_rate_hz: 0.0
+
+  - cmd_id: "0x0207"
+    allowed_links: [radar_serial, sentry_serial]
+    default_link: radar_serial
+    max_data_bytes: 7
+    max_rate_hz: 0.0
+
+  - cmd_id: "0x0208"
+    allowed_links: [radar_serial, sentry_serial]
+    default_link: radar_serial
+    max_data_bytes: 8
+    max_rate_hz: 10.0
+
+  - cmd_id: "0x0209"
+    allowed_links: [radar_serial, sentry_serial]
+    default_link: radar_serial
+    max_data_bytes: 6
+    max_rate_hz: 3.0
+
+  - cmd_id: "0x020A"
+    allowed_links: [radar_serial, sentry_serial]
+    default_link: radar_serial
+    max_data_bytes: 6
+    max_rate_hz: 3.0
+
+  - cmd_id: "0x020B"
+    allowed_links: [radar_serial, sentry_serial]
+    default_link: sentry_serial
+    max_data_bytes: 40
+    max_rate_hz: 1.0
+
+  - cmd_id: "0x020C"
+    allowed_links: [radar_serial, sentry_serial]
+    default_link: radar_serial
+    max_data_bytes: 2
+    max_rate_hz: 1.0
+
+  - cmd_id: "0x020D"
+    allowed_links: [radar_serial, sentry_serial]
+    default_link: sentry_serial
+    max_data_bytes: 14
+    max_rate_hz: 1.0
+
+  - cmd_id: "0x020E"
+    allowed_links: [radar_serial, sentry_serial]
+    default_link: radar_serial
+    max_data_bytes: 8
+    max_rate_hz: 1.0
+
+  - cmd_id: "0x0301"
+    allowed_links: [radar_serial, sentry_serial]
+    default_link: radar_serial
+    max_data_bytes: 118
+    max_rate_hz: 30.0
+
+  - cmd_id: "0x0303"
+    allowed_links: [radar_serial, sentry_serial]
+    default_link: radar_serial
+    max_data_bytes: 12
+    max_rate_hz: 2.0
+
+  - cmd_id: "0x0305"
+    allowed_links: [radar_serial, sentry_serial]
+    default_link: radar_serial
+    max_data_bytes: 48
+    max_rate_hz: 5.0
+
+  - cmd_id: "0x0307"
+    allowed_links: [radar_serial, sentry_serial]
+    default_link: sentry_serial
+    max_data_bytes: 105
+    max_rate_hz: 1.0
+
+  - cmd_id: "0x0308"
+    allowed_links: [radar_serial, sentry_serial]
+    default_link: radar_serial
+    max_data_bytes: 34
+    max_rate_hz: 3.0
+
+  - cmd_id: "0x0310"
+    allowed_links: [video]
+    default_link: video
+    max_data_bytes: 118
+    max_rate_hz: 50.0
+
+  - cmd_id: "0x0311"
+    allowed_links: [video]
+    default_link: video
+    max_data_bytes: 60
+    max_rate_hz: 75.0
+
+  - cmd_id: "0x0A01"
+    allowed_links: [radar_wireless]
+    default_link: radar_wireless
+    max_data_bytes: 24
+    max_rate_hz: 10.0
+
+  - cmd_id: "0x0A02"
+    allowed_links: [radar_wireless]
+    default_link: radar_wireless
+    max_data_bytes: 12
+    max_rate_hz: 10.0
+
+  - cmd_id: "0x0A03"
+    allowed_links: [radar_wireless]
+    default_link: radar_wireless
+    max_data_bytes: 10
+    max_rate_hz: 10.0
+
+  - cmd_id: "0x0A04"
+    allowed_links: [radar_wireless]
+    default_link: radar_wireless
+    max_data_bytes: 12
+    max_rate_hz: 10.0
+
+  - cmd_id: "0x0A05"
+    allowed_links: [radar_wireless]
+    default_link: radar_wireless
+    max_data_bytes: 47
+    max_rate_hz: 10.0
+
+  - cmd_id: "0x0A06"
+    allowed_links: [radar_wireless]
+    default_link: radar_wireless
+    max_data_bytes: 6
+    max_rate_hz: 10.0

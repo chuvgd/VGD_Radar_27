@@ -3,7 +3,7 @@
 #include "sensor_msgs/point_cloud2_iterator.hpp"
 #include "geometry_msgs/msg/point32.hpp"
 #include "std_msgs/msg/float64.hpp"
-#include "vision_interface/msg/fly_points.hpp"
+// #include "vision_interface/msg/fly_points.hpp"
 #include "pcl_conversions/pcl_conversions.h"
 #include "pcl/point_types.h"
 #include "pcl/point_cloud.h"
@@ -30,7 +30,7 @@ class Cluster : public rclcpp::Node
     rclcpp::Subscription<sensor_msgs::msg::PointCloud2>::SharedPtr sub_;
     rclcpp::Subscription<sensor_msgs::msg::PointCloud2>::SharedPtr fly_sub_;
     rclcpp::Publisher<sensor_msgs::msg::PointCloud2>::SharedPtr pub_;
-    rclcpp::Publisher<vision_interface::msg::FlyPoints>::SharedPtr fly_pub_;
+    // rclcpp::Publisher<vision_interface::msg::FlyPoints>::SharedPtr fly_pub_;
     rclcpp::Publisher<geometry_msgs::msg::Point32>::SharedPtr fly_enemy_point_pub_;
     rclcpp::TimerBase::SharedPtr timer_;
     void timer_callback();

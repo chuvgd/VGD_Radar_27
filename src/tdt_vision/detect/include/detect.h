@@ -30,22 +30,21 @@
 #include <pcl/point_cloud.h>            // 用于 pcl::PointCloud 类型
 #include <pcl/point_types.h>            // 用于 pcl::PointXYZ 类型
 #include <pcl_conversions/pcl_conversions.h>
- 
+
 namespace tdt_radar {
 
 class Detect final : public rclcpp::Node {
 public:
     explicit Detect(const rclcpp::NodeOptions& options);
-    ~Detect() override;
-    void callback(const std::shared_ptr<sensor_msgs::msg::Image> msg);
+    ~Detect() override; //析构声明
+    void callback(const std::shared_ptr<const sensor_msgs::msg::Image> msg);// 图像回调函数声明
     // void fly_callback(const std::shared_ptr<vision_interface::msg::FlyPoints> msg);
-    rclcpp::Subscription<sensor_msgs::msg::Image>::SharedPtr image_sub;
-    rclcpp::Subscription<sensor_msgs::msg::CompressedImage>::SharedPtr compressed_image_sub;
-    // rclcpp::Subscription<vision_interface::msg::FlyPoints>::SharedPtr fly_sub;
-    // cv::Point3f fly_point;
+    rclcpp::Subscription<sensor_msgs::msg::Image>::SharedPtr image_sub;// 图像订阅（有订阅者）
+    rclcpp::Subscription<sensor_msgs::msg::CompressedImage>::SharedPtr compressed_image_sub;// 压缩图像订阅（无订阅者）
+    // cv::Point3f fly_point; // 飞行点投影融合
     // cv::Point2f get_2d(const cv::Point3f& point);
 
-
+//异步压缩图像线程
 private:
     struct DrawRect
     {

@@ -1,0 +1,44 @@
+# RM27 裁判系统协议工具箱 —— 链路物理配置
+# 所有路径均为逻辑名 + 设备名，不改代码只改本文件即可切换端口
+#
+# type:
+#   serial   —— 常规链路串口（8N1，无硬件流控）
+#   wireless —— 雷达无线链路，非串口，只做帧的生成/解析
+#   video    —— 图传链路，本期不实现收发
+#
+# 当前默认使用虚拟串口做联调，启动前先创建串口对：
+#   socat -d -d pty,raw,echo=0,link=/tmp/rm27_radar_a pty,raw,echo=0,link=/tmp/rm27_radar_b
+#   socat -d -d pty,raw,echo=0,link=/tmp/rm27_sentry_a pty,raw,echo=0,link=/tmp/rm27_sentry_b
+#
+# 接入真实雷达/哨兵主控时，把下面两个 device 改回 /dev/ttyUSB0、/dev/ttyUSB1，
+# 然后重新执行 colcon build --packages-select rm27_referee_node 并 source install/setup.bash。
+# 也可以不改本文件，启动节点时用 -p device:=/tmp/rm27_radar_a 临时覆盖。
+
+links:
+  radar_serial:
+    type: serial
+    device: /tmp/rm27_radar_a       # 虚拟串口联调；真机改为 /dev/ttyUSB0
+    baud_rate: 115200
+    max_frame_bytes: 127
+    description: "雷达主控 User 串口（当前为虚拟串口联调）"
+
+  sentry_serial:
+    type: serial
+    device: /tmp/rm27_sentry_a      # 虚拟串口联调；真机改为 /dev/ttyUSB1
+    baud_rate: 115200
+    max_frame_bytes: 127
+    description: "哨兵主控 User 串口（当前为虚拟串口联调）"
+
+  radar_wireless:
+    type: wireless
+    device: ""
+    baud_rate: 0
+    max_frame_bytes: 127
+    description: "雷达无线链路（0x0A01~0x0A06，非串口）"
+
+  video:
+    type: video
+    device: ""
+    baud_rate: 0
+    max_frame_bytes: 127
+    description: "图传链路（0x0310/0x0311，本期不实现）"

@@ -62,7 +62,7 @@ add_definitions(-D use_tensorrt)
 include_directories(${nvinfer_INCLUDE_DIRS})
 
 add_subdirectory(infer)
-include_directories(${PROJECT_SOURCE_DIR}/infer/include)
+include_directories(SYSTEM ${PROJECT_SOURCE_DIR}/infer/include)
 
 target_link_libraries(${RADAR_DETECT}
     utils

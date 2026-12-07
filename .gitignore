@@ -16,3 +16,7 @@ records_25/
 /assets/demo/demo.avi
 delete/
 docker/
+rosbag/
+install/
+log/
+.trae/

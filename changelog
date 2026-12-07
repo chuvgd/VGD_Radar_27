@@ -9,4 +9,20 @@
       30  <depend>git</depend>
       31  <depend>apr</depend>
       ：Livox 的 CMakeLists 通过它们的原生 CMake/pkg-config 接口找到 PCL 和 APR，并将 git 当作可执行文件来调用。这些都不是 ROS 包。
-                  
+11.23
+      src/livox_driver/livox_ros2_driver/config/livox_lidar_config.json
+      `timesync_config` 就是 硬件时间同步 的配置段（本项目软同步src/fusion/kalman_filter/include/filter_plus.h#L354-375
+      const double TIME_THRESHOLD = 1.0f;   // 时间容差 1 秒！
+      // 在卡尔曼轨迹的 history 里找时间戳离相机帧最近的那个历史点
+      // 再要求空间距离 < detect_r (0.9m) 才算匹配上
+      ）
+      src/livox_driver/livox_ros2_driver/livox_ros2_driver/lddc.cpp：
+      解除注释218和326：cloud.header.stamp = rclcpp::Clock().now();
+            * L180 把 雷达数据包的时间戳 （数据被采集的时刻）填进消息头。结果 L218 在发布前一瞬间把它覆盖成`Clock().now()` —— 主机发布消息那一刻的时间
+              后期如果下游用消息时间查 TF 时，雷达时间戳和 TF 树时间对不上会报`extrapolation` 错误，可重新加回来。
+      src/tdt_vision/package.xml17：   <!-- <depend>perception_interface</depend> -->     (或许是多兵种通信不错接口)
+      src/tdt_vision/detect/src/detect.cpp 第 109-121 行：置信度调试部分
+
+      detect.h 第40行为消息也加const 实现零拷贝
+               第43行实际节点只 发布 压缩图，无订阅、
+               45行声明投影融合（错误：类内声明函数时 不能带`Detect::` 限定符），与detect.cpp:29-55实现一致，均被注释。

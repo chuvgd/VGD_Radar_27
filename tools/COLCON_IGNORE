@@ -1,0 +1,2 @@
+# 该目录是独立的 colcon workspace，不参与雷达主工程构建。
+# 进入 tools/rm27_referee 单独执行 colcon build 即可。
